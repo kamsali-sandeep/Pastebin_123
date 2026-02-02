@@ -1,12 +1,144 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>Pastebin Lite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastebin Lite Professional 3D</title>
 
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Reset defaults */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Professional gradient background */
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e1e2f, #2c3e50);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Container with subtle 3D effect */
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: rotateY(8deg) rotateX(4deg);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+
+        /* Heading */
+        h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+        }
+
+        .subtitle {
+            color: #cfd8dc;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #eceff1;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+            backdrop-filter: blur(8px);
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        /* Professional button with subtle 3D */
+        .btn {
+            background: linear-gradient(135deg, #34495e, #1abc9c);
+            border: none;
+            padding: 12px 25px;
+            color: #fff;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Result popup */
+        .result {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            animation: popUp 0.5s ease forwards;
+        }
+
+        .result a {
+            color: #1abc9c;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
 </head>
+
 <body>
 
     <div class="container">
@@ -43,5 +175,6 @@
     </div>
 
 </body>
+
 </html>
 
