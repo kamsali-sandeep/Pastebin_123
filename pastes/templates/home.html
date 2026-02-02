@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pastebin Lite</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Pastebin Lite</h2>
+        <p class="subtitle">Create and share text snippets easily</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Paste Content</label>
+                <textarea name="content" rows="6" required placeholder="Paste your text here..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>TTL (seconds) <span>(optional)</span></label>
+                <input type="number" name="ttl" placeholder="e.g. 3600">
+            </div>
+
+            <div class="form-group">
+                <label>Max Views <span>(optional)</span></label>
+                <input type="number" name="max_views" placeholder="e.g. 10">
+            </div>
+
+            <button type="submit" class="btn">Create Paste</button>
+        </form>
+
+        {% if paste_url %}
+        <div class="result">
+            <p>✅ Paste Created Successfully</p>
+            <a href="{{ paste_url }}" target="_blank">{{ paste_url }}</a>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
+
